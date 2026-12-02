@@ -29,6 +29,8 @@ const L =
         emptyTitle: 'No encontramos artículos con esa búsqueda',
         emptyText: 'Prueba con otra palabra o revisa todas las categorías.',
         reset: 'Ver todos los artículos',
+        showing: 'Mostrando resultados de',
+        instead: 'Buscar {q} en su lugar',
         paramQ: 'q',
         paramCat: 'categoria',
       }
@@ -42,6 +44,8 @@ const L =
         emptyTitle: 'No articles match your search',
         emptyText: 'Try another word or browse all categories.',
         reset: 'See all articles',
+        showing: 'Showing results for',
+        instead: 'Search instead for {q}',
         paramQ: 'q',
         paramCat: 'category',
       };
@@ -80,6 +84,13 @@ const L =
         {c.name} <span class="blog-filters__count" data-count-for={c.name}>{c.count}</span>
       </button>
     ))}
+  </div>
+
+  <div class="blog-filters__suggest" data-filter-suggest aria-live="polite" hidden>
+    <p class="blog-filters__suggest-main">{L.showing} <strong data-suggest-fixed></strong></p>
+    <p class="blog-filters__suggest-alt">
+      {L.instead.split('{q}')[0]}<button type="button" class="blog-filters__suggest-btn" data-suggest-original></button>{L.instead.split('{q}')[1]}
+    </p>
   </div>
 
   <p class="blog-filters__status" data-filter-status aria-live="polite"></p>
@@ -199,6 +210,22 @@ const L =
     text-align: center;
   }
   .blog-filters__chip[aria-pressed='true'] .blog-filters__count { background: rgba(255, 255, 255, 0.22); }
+  .blog-filters__suggest { text-align: center; line-height: 1.4; }
+  .blog-filters__suggest[hidden] { display: none; }
+  .blog-filters__suggest-main { margin: 0; color: var(--bf-ink); font-size: 0.95rem; }
+  .blog-filters__suggest-main strong { color: var(--bf-accent); font-style: italic; }
+  .blog-filters__suggest-alt { margin: 0.15rem 0 0; color: var(--bf-muted); font-size: 0.8125rem; }
+  .blog-filters__suggest-btn {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--bf-accent);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+    cursor: pointer;
+  }
   .blog-filters__status { margin: 0; min-height: 1.25rem; color: var(--bf-muted); font-size: 0.8125rem; }
   .blog-filters__empty {
     margin: 1rem auto 0;
@@ -251,8 +278,14 @@ const L =
     const one = root.dataset.labelOne || '1';
     const many = root.dataset.labelMany || '{n}';
 
+    const suggest = root.querySelector<HTMLElement>('[data-filter-suggest]')!;
+    const fixedEl = root.querySelector<HTMLElement>('[data-suggest-fixed]')!;
+    const originalBtn = root.querySelector<HTMLButtonElement>('[data-suggest-original]')!;
+
     let category = '';
     let timer = 0;
+    /* true cuando la persona eligio "Buscar X en su lugar": no se corrige. */
+    let exact = false;
 
     /* Todas las palabras tienen que aparecer (en cualquier orden). */
     const matchesText = (card: HTMLElement, words: string[]) => {
@@ -260,9 +293,90 @@ const L =
       return words.every((w) => hay.includes(w));
     };
 
+    /* ---- "Quisiste decir" ----
+       Vocabulario = palabras de los articulos (clave sin acentos -> como se
+       escribe con acentos, y cuantas veces aparece). */
+    const vocab = new Map<string, { display: string; freq: number }>();
+    const addWords = (text: string, keepDisplay: boolean) => {
+      for (const raw of text.toLowerCase().match(/[\p{L}]{3,}/gu) || []) {
+        const key = norm(raw);
+        const entry = vocab.get(key);
+        if (entry) {
+          entry.freq++;
+          if (keepDisplay && entry.display === key) entry.display = raw;
+        } else vocab.set(key, { display: keepDisplay ? raw : key, freq: 1 });
+      }
+    };
+    cards.forEach((card) => {
+      addWords(card.textContent || '', true);
+      addWords(card.dataset.search || '', false);
+    });
+    const vocabKeys = [...vocab.keys()];
+
+    /* Distancia entre palabras (cambios, letras de mas/de menos y letras
+       volteadas como "sgeuro"). */
+    const distance = (a: string, b: string, max: number) => {
+      if (Math.abs(a.length - b.length) > max) return max + 1;
+      const d: number[][] = Array.from({ length: a.length + 1 }, (_, i) => [i]);
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) {
+        let rowMin = Infinity;
+        for (let j = 1; j <= b.length; j++) {
+          const cost = a[i - 1] === b[j - 1] ? 0 : 1;
+          d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + cost);
+          if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1])
+            d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+          rowMin = Math.min(rowMin, d[i][j]);
+        }
+        if (rowMin > max) return max + 1;
+      }
+      return d[a.length][b.length];
+    };
+
+    /* Corrige una palabra que no aparece en ningun articulo por la mas
+       parecida (y mas usada). La ultima palabra puede estar a medio escribir,
+       asi que tambien se compara con el inicio de cada palabra. */
+    const fixWord = (w: string, isLast: boolean): string | null => {
+      if (w.length < 3 || vocabKeys.some((k) => k.includes(w))) return null;
+      const max = w.length <= 4 ? 1 : 2;
+      let best: { key: string; dist: number; freq: number } | null = null;
+      for (const k of vocabKeys) {
+        let dist = distance(w, k, max);
+        if (isLast && k.length > w.length) dist = Math.min(dist, distance(w, k.slice(0, w.length), max) + 0.5);
+        if (dist > max) continue;
+        const freq = vocab.get(k)!.freq;
+        if (!best || dist < best.dist || (dist === best.dist && freq > best.freq)) best = { key: k, dist, freq };
+      }
+      return best ? best.key : null;
+    };
+
+    const correct = (words: string[]) => {
+      let changed = false;
+      const fixed = words.map((w, i) => {
+        const f = fixWord(w, i === words.length - 1);
+        if (f) changed = true;
+        return f ?? w;
+      });
+      return changed ? fixed : null;
+    };
+
     function apply(initial = false) {
       const q = norm(input.value);
-      const words = q ? q.split(' ') : [];
+      let words = q ? q.split(' ') : [];
+
+      /* Si lo escrito no aparece en ningun articulo, se intenta corregir. */
+      let fixedWords: string[] | null = null;
+      if (words.length && !exact && !cards.some((c) => matchesText(c, words))) {
+        const fixed = correct(words);
+        if (fixed && cards.some((c) => matchesText(c, fixed))) fixedWords = fixed;
+      }
+      suggest.hidden = !fixedWords;
+      if (fixedWords) {
+        fixedEl.textContent = fixedWords.map((w) => vocab.get(w)?.display ?? w).join(' ');
+        originalBtn.textContent = input.value.trim();
+        words = fixedWords;
+      }
+
       const counts = new Map<string, number>();
       let shown = 0;
 
@@ -304,7 +418,12 @@ const L =
       document.dispatchEvent(new CustomEvent('blog:filter', { detail: { initial } }));
     }
 
+    originalBtn.addEventListener('click', () => {
+      exact = true;
+      apply();
+    });
     input.addEventListener('input', () => {
+      exact = false;
       clearTimeout(timer);
       timer = window.setTimeout(() => apply(), 160);
     });
