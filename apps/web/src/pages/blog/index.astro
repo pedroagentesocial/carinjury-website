@@ -1,6 +1,7 @@
 ---
 import PageShell from '@layouts/PageShell.astro';
 import BlogPager from '@components/BlogPager.astro';
+import BlogFilters from '@components/BlogFilters.astro';
 import { getCollection } from 'astro:content';
 import { getPageMeta, buildBreadcrumbSchema, absoluteUrl } from '@lib/seo';
 
@@ -29,6 +30,16 @@ const breadcrumb = buildBreadcrumbSchema([
   { name: 'Inicio', url: '/' },
   { name: 'Blog', url: '/blog' },
 ]);
+
+/* Categorias para los filtros (las mas usadas primero) y texto de busqueda
+   normalizado (minusculas, sin acentos) de cada tarjeta. */
+const catCounts = new Map<string, number>();
+posts.forEach((p) => catCounts.set(p.data.category, (catCounts.get(p.data.category) ?? 0) + 1));
+const categories = [...catCounts].map(([name, count]) => ({ name, count })).sort((a, b) => b.count - a.count);
+const norm = (s: string) =>
+  s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+const searchText = (p: (typeof posts)[number]) =>
+  norm([p.data.title, p.data.description, p.data.category, p.data.keywords ?? ''].join(' '));
 
 const fmt = (d: Date) => d.toLocaleDateString('es-US', { year: 'numeric', month: 'short', day: 'numeric' });
 ---
@@ -64,10 +75,14 @@ const fmt = (d: Date) => d.toLocaleDateString('es-US', { year: 'numeric', month:
   {/* GRID */}
   <section class="relative bg-white py-16 md:py-20">
     <div class="mx-auto max-w-content px-6">
+      {posts.length > 0 && <BlogFilters locale="es" categories={categories} total={posts.length} />}
+
       <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-3" data-blog-grid>
         {posts.map((post) => (
           <a
             data-blog-card
+            data-category={post.data.category}
+            data-search={searchText(post)}
             href={`/blog/${post.data.slug}`}
             class="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition-colors hover:border-primary/30 hover:shadow-[0_18px_40px_-22px_rgba(74,28,90,0.4)]"
           >
