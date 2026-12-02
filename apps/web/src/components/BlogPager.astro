@@ -121,12 +121,19 @@ const labels =
     const gridEl = document.querySelector<HTMLElement>('[data-blog-grid]');
     if (!pager || !gridEl || pager.dataset.ready) return;
     const grid: HTMLElement = gridEl;
+    const nav: HTMLElement = pager;
     pager.dataset.ready = '1';
 
-    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-blog-card]'));
+    const allCards = Array.from(grid.querySelectorAll<HTMLElement>('[data-blog-card]'));
     const perPage = Number(pager.dataset.perPage) || 9;
-    const totalPages = Math.ceil(cards.length / perPage);
-    if (totalPages <= 1) return;
+    /* Solo se paginan las tarjetas que dejo pasar el filtro (BlogFilters). */
+    let cards = allCards;
+    let totalPages = 1;
+    const recount = () => {
+      cards = allCards.filter((c) => !c.classList.contains('blog-filter-off'));
+      totalPages = Math.max(1, Math.ceil(cards.length / perPage));
+    };
+    recount();
 
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const param = pager.dataset.param || 'page';
@@ -211,6 +218,7 @@ const labels =
     }
 
     function showCards(p: number) {
+      allCards.forEach((c) => c.classList.remove('blog-pager-off'));
       cards.forEach((card, i) => card.classList.toggle('blog-pager-off', Math.floor(i / perPage) + 1 !== p));
     }
 
@@ -261,12 +269,35 @@ const labels =
       busy = false;
     }
 
-    window.addEventListener('popstate', () => go(fromUrl(), true));
+    /* Pinta la pagina p sin animar (carga inicial o cambio de filtro). */
+    function render(p: number) {
+      current = p;
+      showCards(p);
+      nav.hidden = totalPages <= 1;
+      if (totalPages > 1) drawControls(p, true);
+    }
+
+    window.addEventListener('popstate', () => {
+      if (totalPages > 1) go(fromUrl(), true);
+    });
     window.addEventListener('resize', () => movePill(true));
-    pager.hidden = false;
-    current = fromUrl();
-    showCards(current);
-    drawControls(current, true);
+
+    /* Al buscar o elegir categoria se vuelve a la pagina 1. En la carga inicial
+       se respeta la ?pagina= de la URL. */
+    document.addEventListener('blog:filter', (e) => {
+      recount();
+      const initial = (e as CustomEvent).detail?.initial;
+      if (!initial) {
+        const url = new URL(location.href);
+        if (url.searchParams.has(param)) {
+          url.searchParams.delete(param);
+          history.replaceState(history.state, '', url);
+        }
+      }
+      render(initial ? fromUrl() : 1);
+    });
+
+    render(fromUrl());
   }
 
   initBlogPager();

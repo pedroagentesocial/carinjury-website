@@ -1,0 +1,344 @@
+---
+/* Barra de busqueda + categorias del listado del blog.
+
+   Filtra en el navegador las tarjetas que el servidor ya mando (Google sigue
+   viendo todas). Busca en titulo, descripcion, categoria y keywords, sin
+   importar mayusculas ni acentos ("cervical" encuentra "Cervical", "mareos"
+   encuentra "mareos", "dolor de cadera" encuentra "Dolor de cadera").
+   La busqueda y la categoria quedan en la URL (?q=...&categoria=...) para
+   poder compartir o recargar.
+
+   Cada tarjeta lleva `data-blog-card`, `data-category` y `data-search`
+   (texto ya normalizado). Al cambiar el filtro se avisa al paginador con el
+   evento `blog:filter` para que vuelva a paginar solo los resultados. */
+interface Props {
+  locale: 'es' | 'en';
+  categories: { name: string; count: number }[];
+  total: number;
+}
+const { locale, categories, total } = Astro.props;
+const L =
+  locale === 'es'
+    ? {
+        placeholder: 'Busca un tema: latigazo, mareos, seguro…',
+        searchLabel: 'Buscar en el blog',
+        clear: 'Borrar búsqueda',
+        all: 'Todos',
+        cats: 'Categorías',
+        results: (n: number) => (n === 1 ? '1 artículo' : `${n} artículos`),
+        emptyTitle: 'No encontramos artículos con esa búsqueda',
+        emptyText: 'Prueba con otra palabra o revisa todas las categorías.',
+        reset: 'Ver todos los artículos',
+        paramQ: 'q',
+        paramCat: 'categoria',
+      }
+    : {
+        placeholder: 'Search a topic: whiplash, dizziness, insurance…',
+        searchLabel: 'Search the blog',
+        clear: 'Clear search',
+        all: 'All',
+        cats: 'Categories',
+        results: (n: number) => (n === 1 ? '1 article' : `${n} articles`),
+        emptyTitle: 'No articles match your search',
+        emptyText: 'Try another word or browse all categories.',
+        reset: 'See all articles',
+        paramQ: 'q',
+        paramCat: 'category',
+      };
+---
+
+<div
+  class="blog-filters"
+  data-blog-filters
+  data-param-q={L.paramQ}
+  data-param-cat={L.paramCat}
+  data-label-one={L.results(1)}
+  data-label-many={L.results(2).replace('2', '{n}')}
+>
+  <div class="blog-filters__search">
+    <svg class="blog-filters__icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path>
+    </svg>
+    <input
+      type="search"
+      data-filter-input
+      class="blog-filters__input"
+      placeholder={L.placeholder}
+      aria-label={L.searchLabel}
+      autocomplete="off"
+      enterkeyhint="search"
+    />
+    <button type="button" class="blog-filters__clear" data-filter-clear aria-label={L.clear} hidden>×</button>
+  </div>
+
+  <div class="blog-filters__chips" role="group" aria-label={L.cats}>
+    <button type="button" class="blog-filters__chip" data-filter-cat="" aria-pressed="true">
+      {L.all} <span class="blog-filters__count" data-count-for="">{total}</span>
+    </button>
+    {categories.map((c) => (
+      <button type="button" class="blog-filters__chip" data-filter-cat={c.name} aria-pressed="false">
+        {c.name} <span class="blog-filters__count" data-count-for={c.name}>{c.count}</span>
+      </button>
+    ))}
+  </div>
+
+  <p class="blog-filters__status" data-filter-status aria-live="polite"></p>
+</div>
+
+<div class="blog-filters__empty" data-filter-empty hidden>
+  <p class="blog-filters__empty-title">{L.emptyTitle}</p>
+  <p class="blog-filters__empty-text">{L.emptyText}</p>
+  <button type="button" class="blog-filters__reset" data-filter-reset>{L.reset}</button>
+</div>
+
+<style is:global>
+  .blog-filters {
+    --bf-accent: var(--c-purple, #7a2e87);
+    --bf-ink: var(--ink, #1a1d2a);
+    --bf-line: var(--line, rgba(15, 18, 35, 0.12));
+    --bf-muted: var(--muted, #6b6f85);
+    margin: 0 auto 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .blog-filters__search {
+    position: relative;
+    width: 100%;
+    max-width: 36rem;
+  }
+  .blog-filters__icon {
+    position: absolute;
+    left: 1.1rem;
+    top: 50%;
+    width: 1.2rem;
+    height: 1.2rem;
+    transform: translateY(-50%);
+    color: var(--bf-muted);
+    pointer-events: none;
+  }
+  .blog-filters__input {
+    width: 100%;
+    height: 3.25rem;
+    padding: 0 3rem 0 3rem;
+    border: 1px solid var(--bf-line);
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 1rem;
+    box-shadow: 0 10px 30px -22px rgba(74, 28, 90, 0.45);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .blog-filters__input::placeholder { color: var(--bf-muted); opacity: 0.85; }
+  .blog-filters__input::-webkit-search-cancel-button { display: none; }
+  .blog-filters__input:focus {
+    outline: none;
+    border-color: color-mix(in srgb, var(--bf-accent) 55%, transparent);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--bf-accent) 14%, transparent);
+  }
+  .blog-filters__clear {
+    position: absolute;
+    right: 0.6rem;
+    top: 50%;
+    width: 2.1rem;
+    height: 2.1rem;
+    transform: translateY(-50%);
+    border: 0;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--bf-ink) 7%, transparent);
+    color: var(--bf-ink);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .blog-filters__clear[hidden] { display: none; }
+  .blog-filters__clear:hover { background: color-mix(in srgb, var(--bf-accent) 15%, transparent); color: var(--bf-accent); }
+  .blog-filters__chips {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .blog-filters__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 2.5rem;
+    padding: 0 1rem;
+    border: 1px solid var(--bf-line);
+    border-radius: 9999px;
+    background: #fff;
+    color: var(--bf-ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), color 0.2s, border-color 0.2s, background-color 0.2s, opacity 0.2s;
+  }
+  .blog-filters__chip:hover:not([aria-pressed='true']) {
+    transform: translateY(-2px);
+    color: var(--bf-accent);
+    border-color: color-mix(in srgb, var(--bf-accent) 40%, transparent);
+  }
+  .blog-filters__chip:focus-visible { outline: 2px solid var(--bf-accent); outline-offset: 2px; }
+  .blog-filters__chip[aria-pressed='true'] {
+    border-color: transparent;
+    background: var(--bf-accent);
+    color: #fff;
+    box-shadow: 0 10px 24px -12px color-mix(in srgb, var(--bf-accent) 80%, transparent);
+  }
+  .blog-filters__chip.is-empty { opacity: 0.45; }
+  .blog-filters__count {
+    min-width: 1.5rem;
+    padding: 0.05rem 0.4rem;
+    border-radius: 9999px;
+    background: color-mix(in srgb, var(--bf-ink) 7%, transparent);
+    font-size: 0.75rem;
+    text-align: center;
+  }
+  .blog-filters__chip[aria-pressed='true'] .blog-filters__count { background: rgba(255, 255, 255, 0.22); }
+  .blog-filters__status { margin: 0; min-height: 1.25rem; color: var(--bf-muted); font-size: 0.8125rem; }
+  .blog-filters__empty {
+    margin: 1rem auto 0;
+    max-width: 28rem;
+    padding: 2.5rem 1.5rem;
+    border: 1px dashed var(--line, rgba(15, 18, 35, 0.15));
+    border-radius: 1rem;
+    text-align: center;
+  }
+  .blog-filters__empty[hidden] { display: none; }
+  .blog-filters__empty-title { margin: 0; font-weight: 700; color: var(--ink, #1a1d2a); }
+  .blog-filters__empty-text { margin: 0.5rem 0 1.25rem; color: var(--muted, #6b6f85); font-size: 0.9rem; }
+  .blog-filters__reset {
+    padding: 0.6rem 1.2rem;
+    border: 0;
+    border-radius: 9999px;
+    background: var(--c-purple, #7a2e87);
+    color: #fff;
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  [data-blog-card].blog-filter-off { display: none !important; }
+  @media (prefers-reduced-motion: reduce) {
+    .blog-filters__chip, .blog-filters__input { transition: none; }
+  }
+</style>
+
+<script>
+  /* Minusculas y sin acentos, igual que el data-search que arma el servidor. */
+  const norm = (s: string) =>
+    s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').replace(/\s+/g, ' ').trim();
+
+  function initBlogFilters() {
+    const root = document.querySelector<HTMLElement>('[data-blog-filters]');
+    const grid = document.querySelector<HTMLElement>('[data-blog-grid]');
+    if (!root || !grid || root.dataset.ready) return;
+    root.dataset.ready = '1';
+
+    const cards = Array.from(grid.querySelectorAll<HTMLElement>('[data-blog-card]'));
+    const input = root.querySelector<HTMLInputElement>('[data-filter-input]')!;
+    const clearBtn = root.querySelector<HTMLButtonElement>('[data-filter-clear]')!;
+    const chips = Array.from(root.querySelectorAll<HTMLButtonElement>('[data-filter-cat]'));
+    const status = root.querySelector<HTMLElement>('[data-filter-status]')!;
+    const empty = document.querySelector<HTMLElement>('[data-filter-empty]');
+    const resetBtn = document.querySelector<HTMLButtonElement>('[data-filter-reset]');
+    const pQ = root.dataset.paramQ || 'q';
+    const pCat = root.dataset.paramCat || 'category';
+    const one = root.dataset.labelOne || '1';
+    const many = root.dataset.labelMany || '{n}';
+
+    let category = '';
+    let timer = 0;
+
+    /* Todas las palabras tienen que aparecer (en cualquier orden). */
+    const matchesText = (card: HTMLElement, words: string[]) => {
+      const hay = card.dataset.search || '';
+      return words.every((w) => hay.includes(w));
+    };
+
+    function apply(initial = false) {
+      const q = norm(input.value);
+      const words = q ? q.split(' ') : [];
+      const counts = new Map<string, number>();
+      let shown = 0;
+
+      cards.forEach((card) => {
+        const textOk = matchesText(card, words);
+        const cat = card.dataset.category || '';
+        if (textOk) counts.set(cat, (counts.get(cat) || 0) + 1);
+        const ok = textOk && (!category || cat === category);
+        card.classList.toggle('blog-filter-off', !ok);
+        if (ok) shown++;
+      });
+
+      /* Los contadores de cada categoria reflejan la busqueda actual. */
+      let totalText = 0;
+      counts.forEach((n) => (totalText += n));
+      chips.forEach((chip) => {
+        const key = chip.dataset.filterCat || '';
+        const n = key ? counts.get(key) || 0 : totalText;
+        const badge = chip.querySelector('[data-count-for]');
+        if (badge) badge.textContent = String(n);
+        chip.classList.toggle('is-empty', n === 0 && key !== category);
+        chip.setAttribute('aria-pressed', String(key === category));
+      });
+
+      clearBtn.hidden = !input.value;
+      const filtering = Boolean(q || category);
+      status.textContent = filtering ? (shown === 1 ? one : many.replace('{n}', String(shown))) : '';
+      if (empty) empty.hidden = shown > 0;
+
+      if (!initial) {
+        const url = new URL(location.href);
+        if (input.value.trim()) url.searchParams.set(pQ, input.value.trim());
+        else url.searchParams.delete(pQ);
+        if (category) url.searchParams.set(pCat, category);
+        else url.searchParams.delete(pCat);
+        history.replaceState(history.state, '', url);
+      }
+
+      document.dispatchEvent(new CustomEvent('blog:filter', { detail: { initial } }));
+    }
+
+    input.addEventListener('input', () => {
+      clearTimeout(timer);
+      timer = window.setTimeout(() => apply(), 160);
+    });
+    input.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && input.value) {
+        input.value = '';
+        apply();
+      }
+    });
+    clearBtn.addEventListener('click', () => {
+      input.value = '';
+      apply();
+      input.focus();
+    });
+    chips.forEach((chip) =>
+      chip.addEventListener('click', () => {
+        const key = chip.dataset.filterCat || '';
+        category = key === category ? '' : key;
+        apply();
+      }),
+    );
+    resetBtn?.addEventListener('click', () => {
+      input.value = '';
+      category = '';
+      apply();
+    });
+
+    const url = new URL(location.href);
+    input.value = url.searchParams.get(pQ) || '';
+    const fromUrl = url.searchParams.get(pCat) || '';
+    category = chips.some((c) => c.dataset.filterCat === fromUrl) ? fromUrl : '';
+    apply(true);
+  }
+
+  initBlogFilters();
+  document.addEventListener('astro:page-load', initBlogFilters);
+</script>
