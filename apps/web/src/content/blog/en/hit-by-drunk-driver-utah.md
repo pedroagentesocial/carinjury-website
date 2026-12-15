@@ -1,5 +1,6 @@
 ---
 title: "Hit by a Drunk Driver in Utah: Who Pays and What Changes in Your Claim"
+seoTitle: "Hit by a Drunk Driver in Utah: Who Pays and What You Can Claim"
 description: "A crash caused by an impaired driver starts like any other in Utah: medical care, PIP and the police report. What changes is what you can claim. Utah's .05 limit, punitive damages under § 78B-8-201, when a bar or restaurant that over-served the driver can also be liable, the dram shop caps and deadline, and help from the Utah Office for Victims of Crime."
 lang: "en"
 slug: "hit-by-drunk-driver-utah"

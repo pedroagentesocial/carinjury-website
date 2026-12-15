@@ -1,5 +1,6 @@
 ---
 title: "Choque lateral (en T) en Utah: semáforos en rojo, altos y quién paga"
+seoTitle: "Choque lateral (en T) en Utah: semáforo en rojo y quién paga"
 description: "Un choque lateral o en T muchas veces pasa cuando un conductor se pasa un semáforo en rojo o un alto. Qué dice la ley de Utah sobre semáforos, señales de alto y de ceda el paso, por qué los golpes de lado son tan peligrosos, cómo se decide la culpa y cómo pagan tu PIP y el seguro del otro conductor."
 lang: "es"
 slug: "choque-lateral-semaforo-rojo-utah-quien-paga"

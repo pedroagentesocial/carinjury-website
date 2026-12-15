@@ -1,5 +1,6 @@
 ---
 title: "Te chocó un autobús, una patrulla u otro vehículo del gobierno en Utah: las reglas del aviso de reclamo"
+seoTitle: "Choque con un vehículo del gobierno en Utah: aviso de reclamo"
 description: "Cuando el vehículo que te chocó es de una ciudad, un condado, un distrito escolar, UTA o el estado, el Governmental Immunity Act de Utah cambia las reglas. El aviso de reclamo por escrito en un año, qué debe decir y a dónde se envía, la espera de 60 días, el plazo de dos años para demandar, los topes de daños y lo que sigue igual."
 lang: "es"
 slug: "accidente-vehiculo-gobierno-utah-aviso-de-reclamo"
