@@ -68,13 +68,16 @@ const ogImageUrl = absoluteUrl(image ?? '/og-default.svg', siteUrl);
 const altLocale: Locale = locale === 'es' ? 'en' : 'es';
 const altPath =
   altLocale === 'en'
-    ? currentPath.startsWith('/en')
-      ? currentPath
-      : `/en${currentPath === '/' ? '' : currentPath}`
-    : currentPath.startsWith('/en')
-      ? currentPath.replace(/^\/en/, '') || '/'
-      : currentPath;
+    ? pathSinBarra.startsWith('/en')
+      ? pathSinBarra
+      : `/en${pathSinBarra === '/' ? '' : pathSinBarra}`
+    : pathSinBarra.startsWith('/en')
+      ? pathSinBarra.replace(/^\/en/, '') || '/'
+      : pathSinBarra;
 const altUrl = alternateUrl ?? new URL(altPath, siteUrl).toString();
+// x-default es la versión en español de ESTA página (el idioma por defecto), no la
+// portada: si todas apuntan a la portada, Google no ve las parejas es/en completas.
+const xDefaultUrl = locale === 'es' ? canonicalUrl : altUrl;
 
 /*
  * Global schemas — solo en home (isHome). Para AggregateRating + reviews,
@@ -141,7 +144,7 @@ const allSchemas = [...globalSchemas, ...schemas];
 <!-- hreflang -->
 <link rel="alternate" hreflang={locale} href={canonicalUrl} />
 {!soloEnEspanol(currentPath) && <link rel="alternate" hreflang={altLocale} href={altUrl} />}
-<link rel="alternate" hreflang="x-default" href={siteUrl} />
+<link rel="alternate" hreflang="x-default" href={xDefaultUrl} />
 
 <!-- Open Graph -->
 <meta property="og:type" content={ogType} />
