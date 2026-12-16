@@ -38,7 +38,9 @@ const {
   fullBleed = false,
 } = Astro.props;
 const locale = resolveLocale(Astro.currentLocale);
-const currentPath = Astro.url.pathname;
+// Sin "/" final: es la forma oficial de las URL (trailingSlash: false) y el botón
+// de idioma se arma a partir de esta ruta; con "/" enlazaba a una redirección.
+const currentPath = Astro.url.pathname.length > 1 ? Astro.url.pathname.replace(/\/+$/, '') : Astro.url.pathname;
 // El botón de idioma usa la misma URL que el hreflang cuando la página la trae.
 // Si un artículo aún no tiene traducción publicada, al índice del blog del otro
 // idioma en vez de a un 404.
