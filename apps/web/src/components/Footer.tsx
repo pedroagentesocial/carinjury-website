@@ -23,7 +23,7 @@ interface ContactItem {
 export default function Footer({ locale }: Props) {
   const year = new Date().getFullYear();
   const prefix = locale === 'en' ? '/en' : '';
-  const homeHref = locale === 'en' ? '/en/' : '/';
+  const homeHref = locale === 'en' ? '/en' : '/';
 
   /* Aplana navLinks: items con href propio + children de dropdowns */
   const flatNavItems = navLinks(locale).flatMap((item) =>

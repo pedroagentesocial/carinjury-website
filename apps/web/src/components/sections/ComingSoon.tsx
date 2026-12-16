@@ -27,7 +27,7 @@ export default function ComingSoon({ locale }: Props) {
               : 'Esta página está siendo reconstruida en v2. Mientras tanto, estamos disponibles por teléfono y nuestro equipo responde en menos de 24 horas.'}
           </p>
           <a
-            href={locale === 'en' ? '/en/' : '/'}
+            href={locale === 'en' ? '/en' : '/'}
             className="mt-6 inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 text-sm font-semibold text-white transition hover:bg-deep"
           >
             {locale === 'en' ? 'Back to home' : 'Volver al inicio'}

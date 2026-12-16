@@ -58,7 +58,7 @@ export default function Nav({ locale, currentPath, altHref: altHrefProp }: Props
   const altHref = altHrefProp ?? altLocaleHref(locale === 'es' ? 'en' : 'es', currentPath);
   const langLabel = locale === 'es' ? 'EN' : 'ES';
   const langFull = locale === 'es' ? 'English' : 'Español';
-  const homeHref = locale === 'en' ? '/en/' : '/';
+  const homeHref = locale === 'en' ? '/en' : '/';
   const scheduleHref = locale === 'en' ? '/en/schedule' : '/schedule';
 
   return (

@@ -3,6 +3,7 @@
   "buildCommand": "pnpm build && mkdir -p .vercel && rm -rf .vercel/output && mv apps/web/.vercel/output .vercel/output",
   "installCommand": "pnpm install --frozen-lockfile",
   "framework": "astro",
+  "trailingSlash": false,
   "crons": [
     { "path": "/api/cron/sorteo-resumen", "schedule": "0 14 * * *" }
   ],
@@ -13,20 +14,20 @@
     { "source": "/gracias", "destination": "/thank-you", "permanent": true },
     { "source": "/home", "destination": "/", "permanent": true },
     { "source": "/home/", "destination": "/", "permanent": true },
-    { "source": "/tools", "destination": "/en/tools/", "permanent": true },
-    { "source": "/tools/", "destination": "/en/tools/", "permanent": true },
-    { "source": "/tools/do-i-have-a-case", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
-    { "source": "/tools/do-i-have-a-case/", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
-    { "source": "/en/herramientas", "destination": "/en/tools/", "permanent": true },
-    { "source": "/en/herramientas/", "destination": "/en/tools/", "permanent": true },
-    { "source": "/en/herramientas/tengo-un-caso", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
-    { "source": "/en/herramientas/tengo-un-caso/", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
-    { "source": "/en/herramientas/chequeo-de-sintomas", "destination": "/en/tools/symptom-check/", "permanent": true },
-    { "source": "/en/herramientas/chequeo-de-sintomas/", "destination": "/en/tools/symptom-check/", "permanent": true },
-    { "source": "/en/herramientas/que-hacer-despues-de-un-accidente", "destination": "/en/tools/what-to-do-after-a-car-accident/", "permanent": true },
-    { "source": "/en/herramientas/que-hacer-despues-de-un-accidente/", "destination": "/en/tools/what-to-do-after-a-car-accident/", "permanent": true },
-    { "source": "/blog/how-to-document-injuries-insurance-claim", "destination": "/en/blog/how-to-document-injuries-insurance-claim/", "permanent": true },
-    { "source": "/blog/how-to-document-injuries-insurance-claim/", "destination": "/en/blog/how-to-document-injuries-insurance-claim/", "permanent": true }
+    { "source": "/tools", "destination": "/en/tools", "permanent": true },
+    { "source": "/tools/", "destination": "/en/tools", "permanent": true },
+    { "source": "/tools/do-i-have-a-case", "destination": "/en/tools/do-i-have-a-case", "permanent": true },
+    { "source": "/tools/do-i-have-a-case/", "destination": "/en/tools/do-i-have-a-case", "permanent": true },
+    { "source": "/en/herramientas", "destination": "/en/tools", "permanent": true },
+    { "source": "/en/herramientas/", "destination": "/en/tools", "permanent": true },
+    { "source": "/en/herramientas/tengo-un-caso", "destination": "/en/tools/do-i-have-a-case", "permanent": true },
+    { "source": "/en/herramientas/tengo-un-caso/", "destination": "/en/tools/do-i-have-a-case", "permanent": true },
+    { "source": "/en/herramientas/chequeo-de-sintomas", "destination": "/en/tools/symptom-check", "permanent": true },
+    { "source": "/en/herramientas/chequeo-de-sintomas/", "destination": "/en/tools/symptom-check", "permanent": true },
+    { "source": "/en/herramientas/que-hacer-despues-de-un-accidente", "destination": "/en/tools/what-to-do-after-a-car-accident", "permanent": true },
+    { "source": "/en/herramientas/que-hacer-despues-de-un-accidente/", "destination": "/en/tools/what-to-do-after-a-car-accident", "permanent": true },
+    { "source": "/blog/how-to-document-injuries-insurance-claim", "destination": "/en/blog/how-to-document-injuries-insurance-claim", "permanent": true },
+    { "source": "/blog/how-to-document-injuries-insurance-claim/", "destination": "/en/blog/how-to-document-injuries-insurance-claim", "permanent": true }
   ],
   "headers": [
     {

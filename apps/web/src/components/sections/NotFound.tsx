@@ -8,7 +8,7 @@ interface Props {
 }
 
 export default function NotFound({ locale }: Props) {
-  const homeHref = locale === 'en' ? '/en/' : '/';
+  const homeHref = locale === 'en' ? '/en' : '/';
   const isEn = locale === 'en';
 
   return (

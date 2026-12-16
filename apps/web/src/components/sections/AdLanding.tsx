@@ -91,7 +91,7 @@ export default function AdLanding({ locale }: Props) {
       {/* COMPACT HEADER */}
       <header className="border-b border-line bg-white">
         <div className="mx-auto flex max-w-content items-center justify-between px-4 py-3">
-          <a href={locale === 'en' ? '/en/' : '/'} className="flex items-center">
+          <a href={locale === 'en' ? '/en' : '/'} className="flex items-center">
             <img src={SITE.logo} alt={SITE.name} className="h-10 w-auto" decoding="async" fetchPriority="high" />
           </a>
           <a

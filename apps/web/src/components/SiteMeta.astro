@@ -70,7 +70,7 @@ const altPath =
   altLocale === 'en'
     ? currentPath.startsWith('/en')
       ? currentPath
-      : `/en${currentPath}`
+      : `/en${currentPath === '/' ? '' : currentPath}`
     : currentPath.startsWith('/en')
       ? currentPath.replace(/^\/en/, '') || '/'
       : currentPath;
@@ -112,7 +112,7 @@ const globalSchemas = isHome
       buildWebSiteSchema(),
       buildOrganizationSchema(ogImageUrl),
       buildBreadcrumbSchema([
-        { name: locale === 'en' ? 'Home' : 'Inicio', url: locale === 'en' ? '/en/' : '/' },
+        { name: locale === 'en' ? 'Home' : 'Inicio', url: locale === 'en' ? '/en' : '/' },
       ]),
     ]
   : [];

@@ -129,9 +129,9 @@ export function navLinks(locale: Locale): NavItem[] {
  * Devuelve la URL equivalente para el locale destino.
  * Ejemplos:
  *   altLocaleHref('en', '/services')    → '/en/services'
- *   altLocaleHref('en', '/')            → '/en/'
+ *   altLocaleHref('en', '/')            → '/en'
  *   altLocaleHref('es', '/en/services') → '/services'
- *   altLocaleHref('es', '/en/')         → '/'
+ *   altLocaleHref('es', '/en')          → '/'
  */
 export function altLocaleHref(locale: Locale, currentPath: string): string {
   const path = currentPath || '/';
@@ -139,7 +139,7 @@ export function altLocaleHref(locale: Locale, currentPath: string): string {
 
   if (locale === 'en') {
     if (isOnEn) return path;
-    return path === '/' ? '/en/' : `/en${path}`;
+    return path === '/' ? '/en' : `/en${path}`;
   }
   // target = 'es' → quitar prefijo /en si lo tiene
   if (isOnEn) {
