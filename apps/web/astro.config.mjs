@@ -36,6 +36,8 @@ export default defineConfig({
         if (path.startsWith('/prototypes')) return false;
         // Panel de administración
         if (/^\/(en\/)?admin(\/|$)/.test(path)) return false;
+        // Landings de anuncios: solo tráfico pagado, llevan noindex
+        if (/^\/(en\/)?ads(\/|$)/.test(path)) return false;
         return true;
       },
       // Custom priority / changefreq por ruta
