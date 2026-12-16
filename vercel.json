@@ -10,7 +10,23 @@
     { "source": "/", "has": [{ "type": "host", "value": "www.carinjuryclinics.com" }], "destination": "https://carinjuryclinics.com/", "permanent": true },
     { "source": "/:path*", "has": [{ "type": "host", "value": "www.carinjuryclinics.com" }], "destination": "https://carinjuryclinics.com/:path*", "permanent": true },
     { "source": "/formulario", "destination": "/form", "permanent": true },
-    { "source": "/gracias", "destination": "/thank-you", "permanent": true }
+    { "source": "/gracias", "destination": "/thank-you", "permanent": true },
+    { "source": "/home", "destination": "/", "permanent": true },
+    { "source": "/home/", "destination": "/", "permanent": true },
+    { "source": "/tools", "destination": "/en/tools/", "permanent": true },
+    { "source": "/tools/", "destination": "/en/tools/", "permanent": true },
+    { "source": "/tools/do-i-have-a-case", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
+    { "source": "/tools/do-i-have-a-case/", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
+    { "source": "/en/herramientas", "destination": "/en/tools/", "permanent": true },
+    { "source": "/en/herramientas/", "destination": "/en/tools/", "permanent": true },
+    { "source": "/en/herramientas/tengo-un-caso", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
+    { "source": "/en/herramientas/tengo-un-caso/", "destination": "/en/tools/do-i-have-a-case/", "permanent": true },
+    { "source": "/en/herramientas/chequeo-de-sintomas", "destination": "/en/tools/symptom-check/", "permanent": true },
+    { "source": "/en/herramientas/chequeo-de-sintomas/", "destination": "/en/tools/symptom-check/", "permanent": true },
+    { "source": "/en/herramientas/que-hacer-despues-de-un-accidente", "destination": "/en/tools/what-to-do-after-a-car-accident/", "permanent": true },
+    { "source": "/en/herramientas/que-hacer-despues-de-un-accidente/", "destination": "/en/tools/what-to-do-after-a-car-accident/", "permanent": true },
+    { "source": "/blog/how-to-document-injuries-insurance-claim", "destination": "/en/blog/how-to-document-injuries-insurance-claim/", "permanent": true },
+    { "source": "/blog/how-to-document-injuries-insurance-claim/", "destination": "/en/blog/how-to-document-injuries-insurance-claim/", "permanent": true }
   ],
   "headers": [
     {
