@@ -287,7 +287,7 @@ export function buildLocalBusinessSchema(opts: {
         closes: '14:00',
       },
     ],
-    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.google],
+    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.tiktok, SITE.social.google],
     areaServed: [
       { '@type': 'State', name: 'Utah' },
       ...SITE.areasServed.map((city) => ({ '@type': 'City' as const, name: city })),
@@ -531,7 +531,7 @@ export function buildOrganizationSchema(ogImage: string) {
       url: absoluteUrl(SITE.logo),
     },
     image: ogImage,
-    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.google],
+    sameAs: [SITE.social.facebook, SITE.social.instagram, SITE.social.tiktok, SITE.social.google],
     contactPoint: {
       '@type': 'ContactPoint',
       telephone: SITE.phone.tel,

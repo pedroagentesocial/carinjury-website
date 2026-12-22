@@ -49,7 +49,7 @@ export const SITE = {
   writeReviewUrl: 'https://g.page/r/Cb3y3_OWMs2IEAE/review',
   bookingUrl: BOOKING_URL,
   social: {
-    facebook: 'https://www.facebook.com/profile.php?id=100090183003470',
+    facebook: 'https://www.facebook.com/carinjuryclinic/',
     instagram: 'https://www.instagram.com/car.injuryclinic/',
     tiktok: 'https://www.tiktok.com/@car.injuryclinic',
     google: `https://www.google.com/maps/place/?q=place_id:${PLACE_ID}`,

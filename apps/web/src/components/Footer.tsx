@@ -2,6 +2,13 @@ import type { Locale } from '@carinjury/shared';
 import { t, type TranslationKey } from '@i18n/index';
 import { SITE, navLinks } from '@lib/site';
 import { Icon, type IconName } from '@components/ui/Icon';
+import { FacebookIcon, InstagramIcon, TikTokIcon } from '@components/ui/SocialIcons';
+
+const REDES = [
+  { label: 'Facebook', href: SITE.social.facebook, Glifo: FacebookIcon },
+  { label: 'Instagram', href: SITE.social.instagram, Glifo: InstagramIcon },
+  { label: 'TikTok', href: SITE.social.tiktok, Glifo: TikTokIcon },
+];
 
 interface Props {
   locale: Locale;
@@ -121,6 +128,22 @@ export default function Footer({ locale }: Props) {
                 </p>
               </div>
             </div>
+
+            <ul className="mt-6 flex gap-3">
+              {REDES.map(({ label, href, Glifo }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target="_blank"
+                    rel="noopener"
+                    aria-label={label}
+                    className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 bg-white/[0.04] text-white transition hover:border-secondary hover:bg-secondary"
+                  >
+                    <Glifo />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
 
           {/* === Services col === */}
