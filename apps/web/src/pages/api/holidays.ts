@@ -1,0 +1,46 @@
+import type { APIRoute } from 'astro';
+import { z } from 'zod';
+import type { ContactForm } from '@carinjury/shared';
+import { forwardLead } from '@/lib/server/lead';
+import { verifyCaptcha } from '@/lib/server/captcha';
+import { rateLimit, getClientIp } from '@/lib/server/rate-limit';
+
+export const prerender = false;
+
+/* Registro de la landing de fiestas (/holidays): nombre y teléfono. Mismo captcha,
+   límite por IP y webhook que /api/contact; aquí el SMS promocional es opcional. */
+const schema = z.object({
+  name: z.string().trim().min(2).max(120),
+  phone: z.string().trim().max(40).refine((v) => v.replace(/\D/g, '').length >= 10),
+  consent: z.literal(true),
+  smsConsent: z.boolean().default(false),
+  language: z.enum(['es', 'en']),
+  captcha: z.string().max(4096).default(''),
+  company: z.string().max(200).optional(),
+});
+
+const json = (data: unknown, status = 200) =>
+  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json' } });
+
+export const POST: APIRoute = async ({ request }) => {
+  const ip = getClientIp(request);
+  if (!rateLimit(`holidays:${ip}`, 5, 60_000)) return json({ ok: false, error: 'rate_limited' }, 429);
+
+  const parsed = schema.safeParse(await request.json().catch(() => null));
+  if (!parsed.success) return json({ ok: false, error: 'validation' }, 400);
+  const d = parsed.data;
+  // Honeypot: fingimos OK y no se envía nada.
+  if (d.company) return json({ ok: true });
+  if (!(await verifyCaptcha(d.captcha, ip))) return json({ ok: false, error: 'captcha_failed' }, 400);
+
+  const result = await forwardLead({
+    name: d.name,
+    phone: d.phone,
+    email: '',
+    message: 'Landing de fiestas: pide su evaluación gratuita.',
+    sms_consent: d.smsConsent,
+    terms_consent: true,
+    language: d.language,
+  } as unknown as ContactForm);
+  return result.ok ? json({ ok: true }) : json({ ok: false, error: result.error }, 502);
+};

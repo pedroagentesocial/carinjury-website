@@ -1,0 +1,55 @@
+---
+/**
+ * Landing de fiestas (promos y registro). Página de campaña sin menú ni pie del
+ * sitio y fuera de los buscadores. El contenido vive en src/holidays: un HTML
+ * por idioma, sus estilos y su script. El registro va a /api/holidays.
+ */
+import Analytics from './Analytics.astro';
+import es from '../holidays/es.html?raw';
+import en from '../holidays/en.html?raw';
+import css from '../holidays/page.css?raw';
+import js from '../holidays/page.js?raw';
+
+interface Props { lang: 'es' | 'en' }
+const { lang } = Astro.props;
+const meta = {
+  es: { title: 'Evaluación gratuita por accidente de auto | Car Injury Clinic', description: '¿Tuviste un accidente de auto? Evaluación gratuita, citas el mismo día, terapia física y quiropráctica en Taylorsville, Utah.' },
+  en: { title: 'Free evaluation after a car accident | Car Injury Clinic', description: 'Were you in a car accident? Free evaluation, same-day visits, physical therapy and chiropractic care in Taylorsville, Utah.' },
+}[lang];
+const site = 'https://carinjuryclinics.com';
+const link = { es: site + '/holidays/es', en: site + '/holidays' };
+const image = site + '/holidays-media/cic-foto.jpg';
+// Clave pública del captcha: la misma del formulario de contacto.
+const key = import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY ?? '';
+const html = (lang === 'es' ? es : en).replaceAll('__CAPTCHA_KEY__', key);
+---
+
+<!doctype html>
+<html lang={lang === 'es' ? 'es-US' : 'en-US'}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{meta.title}</title>
+    <meta name="description" content={meta.description} />
+    <meta name="robots" content="noindex, follow" />
+    <link rel="canonical" href={link[lang]} />
+    <link rel="alternate" hreflang="es-US" href={link.es} />
+    <link rel="alternate" hreflang="en-US" href={link.en} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Car Injury Clinic" />
+    <meta property="og:title" content={meta.title} />
+    <meta property="og:description" content={meta.description} />
+    <meta property="og:url" content={link[lang]} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content={lang === 'es' ? 'es_US' : 'en_US'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#2a0e35" />
+    <link rel="icon" type="image/svg+xml" href="/CIC.svg" />
+    <style is:inline set:html={css} />
+    <Analytics />
+  </head>
+  <body>
+    <Fragment set:html={html} />
+    <script is:inline set:html={js} />
+  </body>
+</html>

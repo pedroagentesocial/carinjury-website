@@ -38,6 +38,8 @@ export default defineConfig({
         if (/^\/(en\/)?admin(\/|$)/.test(path)) return false;
         // Landings de anuncios: solo tráfico pagado, llevan noindex
         if (/^\/(en\/)?ads(\/|$)/.test(path)) return false;
+        // Landing de fiestas: solo para la campaña
+        if (path.startsWith('/holidays')) return false;
         return true;
       },
       // Custom priority / changefreq por ruta
