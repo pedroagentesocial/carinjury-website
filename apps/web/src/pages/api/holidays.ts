@@ -31,7 +31,9 @@ export const POST: APIRoute = async ({ request }) => {
   const d = parsed.data;
   // Honeypot: fingimos OK y no se envía nada.
   if (d.company) return json({ ok: true });
-  if (!(await verifyCaptcha(d.captcha, ip))) return json({ ok: false, error: 'captcha_failed' }, 400);
+  // Sin llave pública el captcha no se puede mostrar (queda desactivado, ver .env.example):
+  // quedan el honeypot y el límite por IP. Con la llave puesta vuelve a exigirse solo.
+  if (import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY && !(await verifyCaptcha(d.captcha, ip))) return json({ ok: false, error: 'captcha_failed' }, 400);
 
   const result = await forwardLead({
     name: d.name,

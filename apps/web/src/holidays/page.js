@@ -68,7 +68,7 @@
     };
     var formatUsPhone = formatUsPhone2;
     const page = document.querySelector(".holiday");
-    const box = document.querySelector("[data-captcha]"), w = window;
+    const found = document.querySelector("[data-captcha]"), box = found?.dataset.key ? found : null, w = window;
     let token = "", widget = null;
     const kind = box?.dataset.captcha;
     const api = () => kind === "turnstile" ? w.turnstile : w.grecaptcha;
