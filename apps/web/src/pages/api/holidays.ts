@@ -2,6 +2,7 @@ import type { APIRoute } from 'astro';
 import { z } from 'zod';
 import type { ContactForm } from '@carinjury/shared';
 import { forwardLead } from '@/lib/server/lead';
+import { sendHolidayLead } from '@/lib/holiday-webhook';
 import { verifyCaptcha } from '@/lib/server/captcha';
 import { rateLimit, getClientIp } from '@/lib/server/rate-limit';
 
@@ -35,11 +36,23 @@ export const POST: APIRoute = async ({ request }) => {
   // quedan el honeypot y el límite por IP. Con la llave puesta vuelve a exigirse solo.
   if (import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY && !(await verifyCaptcha(d.captcha, ip))) return json({ ok: false, error: 'captcha_failed' }, 400);
 
+  const message = 'Landing de fiestas: pide su evaluación gratuita.';
+  const sent = await sendHolidayLead({
+    name: d.name,
+    phone: d.phone,
+    message,
+    campaign: 'holiday-cic',
+    source: 'carinjuryclinics.com — landing de fiestas',
+    language: d.language,
+    smsConsent: d.smsConsent,
+  });
+  if (sent) return json({ ok: true });
+
   const result = await forwardLead({
     name: d.name,
     phone: d.phone,
     email: '',
-    message: 'Landing de fiestas: pide su evaluación gratuita.',
+    message,
     sms_consent: d.smsConsent,
     terms_consent: true,
     language: d.language,
