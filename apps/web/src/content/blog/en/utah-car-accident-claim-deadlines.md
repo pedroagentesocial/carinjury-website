@@ -6,6 +6,7 @@ lang: "en"
 slug: "utah-car-accident-claim-deadlines"
 translationKey: "utah-deadlines"
 publishDate: 2026-10-15
+updatedDate: 2026-12-23
 author: "Car Injury Clinic"
 category: "Insurance & legal"
 keywords: "Utah statute of limitations car accident, how long to file claim Utah, Utah personal injury deadline, 78B-2-307, notice of claim government Utah, car accident lawsuit Utah"
@@ -20,7 +21,7 @@ That sentence has cost more Utah accident claims than almost anything else we he
 
 <div class="pa-stats">
   <div class="pa-stat"><span class="pa-stat-num">4 years</span><span class="pa-stat-label">To file a personal injury lawsuit (Utah Code § 78B-2-307)</span></div>
-  <div class="pa-stat"><span class="pa-stat-num">3 years</span><span class="pa-stat-label">To sue for property damage to your vehicle</span></div>
+  <div class="pa-stat"><span class="pa-stat-num">4 years</span><span class="pa-stat-label">To sue for property damage to your vehicle (§ 78B-2-307(3))</span></div>
   <div class="pa-stat"><span class="pa-stat-num">2 years</span><span class="pa-stat-label">To file a wrongful death claim (§ 78B-2-304)</span></div>
   <div class="pa-stat"><span class="pa-stat-num">1 year</span><span class="pa-stat-label">Notice of claim if a government vehicle was involved</span></div>
 </div>
@@ -34,7 +35,7 @@ That sentence has cost more Utah accident claims than almost anything else we he
     </thead>
     <tbody>
       <tr><td>Personal injury (most car accidents)</td><td>4 years</td><td>Date of the crash</td></tr>
-      <tr><td>Property damage to the vehicle</td><td>3 years</td><td>Date of the damage</td></tr>
+      <tr><td>Property damage to the vehicle</td><td>4 years</td><td>Date of the damage</td></tr>
       <tr><td>Wrongful death</td><td>2 years</td><td>Date of death</td></tr>
       <tr><td>Crash involving a government vehicle or road defect</td><td>Notice of claim in 1 year, then suit within the statutory window</td><td>Date of the incident (Governmental Immunity Act of Utah)</td></tr>
       <tr><td>Injured person is a minor</td><td>Generally tolled until age 18</td><td>Ask a lawyer — exceptions apply</td></tr>
@@ -107,7 +108,8 @@ Four years is the outer wall, not the schedule. The decisions that determine wha
 <div class="pa-sources">
   <h4>Sources</h4>
   <ol>
-    <li><a href="https://www.nolo.com/legal-encyclopedia/utah-personal-injury-laws-and-statutes-of-limitations.html" target="_blank" rel="noopener nofollow">Nolo — Utah Personal Injury Laws and Statutes of Limitations</a> (4-year injury, 3-year property damage, 2-year wrongful death).</li>
+    <li><a href="https://www.nolo.com/legal-encyclopedia/utah-personal-injury-laws-and-statutes-of-limitations.html" target="_blank" rel="noopener nofollow">Nolo — Utah Personal Injury Laws and Statutes of Limitations</a> (4-year injury, 2-year wrongful death).</li>
+    <li><a href="https://le.utah.gov/xcode/Title78B/Chapter2/78B-2-S307.html" target="_blank" rel="noopener nofollow">Utah Code § 78B-2-307 — Within four years</a> (includes property damage to a vehicle from a motor vehicle accident; current version, effective May 3, 2023).</li>
     <li><a href="https://le.utah.gov/xcode/Title63G/Chapter7/C63G-7_1800010118000101.pdf" target="_blank" rel="noopener nofollow">Governmental Immunity Act of Utah — Utah Code Title 63G, Chapter 7</a> (notice of claim requirement).</li>
     <li><a href="https://siegfriedandjensen.com/faqs/what-is-the-personal-injury-statute-of-limitations-in-utah/" target="_blank" rel="noopener nofollow">Utah personal injury statute of limitations — Utah Code § 78B-2-307</a>.</li>
     <li><a href="https://www.parkerandmcconkie.com/blog/utahs-3000-pip-minimum-why-most-salt-lake-car-accident-victims-face-massive-medical-bills/" target="_blank" rel="noopener nofollow">Utah's $3,000 PIP minimum and the § 31A-22-309 injury threshold</a>.</li>

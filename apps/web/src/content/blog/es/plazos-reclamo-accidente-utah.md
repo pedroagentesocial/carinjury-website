@@ -6,6 +6,7 @@ lang: "es"
 slug: "plazos-reclamo-accidente-utah"
 translationKey: "utah-deadlines"
 publishDate: 2026-10-15
+updatedDate: 2026-12-23
 author: "Car Injury Clinic"
 category: "Seguros y legal"
 keywords: "plazo para demandar accidente Utah, statute of limitations Utah accidente, cuánto tiempo tengo para reclamar Utah, 78B-2-307, aviso de reclamo gobierno Utah, demanda accidente de auto Utah"
@@ -20,7 +21,7 @@ Esa frase le ha costado más reclamos a los accidentados de Utah que casi cualqu
 
 <div class="pa-stats">
   <div class="pa-stat"><span class="pa-stat-num">4 años</span><span class="pa-stat-label">Para demandar por lesiones personales (Utah Code § 78B-2-307)</span></div>
-  <div class="pa-stat"><span class="pa-stat-num">3 años</span><span class="pa-stat-label">Para demandar por daños a tu vehículo</span></div>
+  <div class="pa-stat"><span class="pa-stat-num">4 años</span><span class="pa-stat-label">Para demandar por daños a tu vehículo (§ 78B-2-307(3))</span></div>
   <div class="pa-stat"><span class="pa-stat-num">2 años</span><span class="pa-stat-label">Para un reclamo por muerte injusta (§ 78B-2-304)</span></div>
   <div class="pa-stat"><span class="pa-stat-num">1 año</span><span class="pa-stat-label">Aviso de reclamo si hubo un vehículo del gobierno</span></div>
 </div>
@@ -34,7 +35,7 @@ Esa frase le ha costado más reclamos a los accidentados de Utah que casi cualqu
     </thead>
     <tbody>
       <tr><td>Lesiones personales (la mayoría de accidentes)</td><td>4 años</td><td>Fecha del choque</td></tr>
-      <tr><td>Daños al vehículo</td><td>3 años</td><td>Fecha del daño</td></tr>
+      <tr><td>Daños al vehículo</td><td>4 años</td><td>Fecha del daño</td></tr>
       <tr><td>Muerte injusta</td><td>2 años</td><td>Fecha del fallecimiento</td></tr>
       <tr><td>Choque con vehículo del gobierno o defecto en la vía</td><td>Aviso de reclamo en 1 año, después demanda dentro del plazo legal</td><td>Fecha del incidente (Governmental Immunity Act of Utah)</td></tr>
       <tr><td>La persona lesionada es menor de edad</td><td>Generalmente suspendido hasta los 18</td><td>Consúltalo con un abogado — hay excepciones</td></tr>
@@ -107,7 +108,8 @@ Cuatro años es el muro exterior, no el calendario. Las decisiones que determina
 <div class="pa-sources">
   <h4>Fuentes</h4>
   <ol>
-    <li><a href="https://www.nolo.com/legal-encyclopedia/utah-personal-injury-laws-and-statutes-of-limitations.html" target="_blank" rel="noopener nofollow">Nolo — Leyes y plazos de lesiones personales en Utah</a> (4 años lesiones, 3 años daños materiales, 2 años muerte injusta).</li>
+    <li><a href="https://www.nolo.com/legal-encyclopedia/utah-personal-injury-laws-and-statutes-of-limitations.html" target="_blank" rel="noopener nofollow">Nolo — Leyes y plazos de lesiones personales en Utah</a> (4 años lesiones, 2 años muerte injusta).</li>
+    <li><a href="https://le.utah.gov/xcode/Title78B/Chapter2/78B-2-S307.html" target="_blank" rel="noopener nofollow">Código de Utah § 78B-2-307 — Plazo de cuatro años</a> (incluye los daños al vehículo en un accidente de auto; versión vigente desde el 3 de mayo de 2023; en inglés).</li>
     <li><a href="https://le.utah.gov/xcode/Title63G/Chapter7/C63G-7_1800010118000101.pdf" target="_blank" rel="noopener nofollow">Governmental Immunity Act of Utah — Utah Code Título 63G, Capítulo 7</a> (requisito de aviso de reclamo).</li>
     <li><a href="https://siegfriedandjensen.com/faqs/what-is-the-personal-injury-statute-of-limitations-in-utah/" target="_blank" rel="noopener nofollow">Plazo de lesiones personales en Utah — Utah Code § 78B-2-307</a>.</li>
     <li><a href="https://www.parkerandmcconkie.com/blog/utahs-3000-pip-minimum-why-most-salt-lake-car-accident-victims-face-massive-medical-bills/" target="_blank" rel="noopener nofollow">El mínimo de $3,000 de PIP en Utah y el umbral del § 31A-22-309</a>.</li>
