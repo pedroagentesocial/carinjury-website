@@ -12,9 +12,13 @@ const description = `Bases y condiciones del sorteo de ${SORTEO_PREMIO.etiqueta}
       <a href="/sorteo" class="text-sm font-semibold text-moss-700 hover:text-moss-800">← Volver al sorteo</a>
       <h1 class="mt-4 text-3xl font-bold text-clay-800">Bases y condiciones</h1>
       <p class="mt-2 text-sm text-clay-600">
-        Sorteo de {SORTEO_PREMIO.etiqueta} de Car Injury Clinic · solo {SORTEO_ESTADO} · fechas por anunciar.
+        Sorteo de {SORTEO_PREMIO.etiqueta} de Car Injury Clinic · solo {SORTEO_ESTADO} · registro cerrado.
       </p>
       <p class="mt-1 text-xs text-clay-500">Al participar, aceptas estas bases y condiciones en su totalidad.</p>
+      <p class="mt-4 rounded-xl border border-clay-200 bg-white p-4 text-sm font-semibold text-clay-800">
+        El sorteo ya cerró: no se reciben registros ni se otorgan boletos por ninguna acción, incluidas las reseñas.
+        Estas bases se conservan para quienes ya participaron.
+      </p>
 
       <div class="mt-8 space-y-7 text-sm leading-relaxed text-clay-700">
         <section>
@@ -111,14 +115,6 @@ const description = `Bases y condiciones del sorteo de ${SORTEO_PREMIO.etiqueta}
         </section>
       </div>
 
-      <div class="mt-10 text-center">
-        <a
-          href="/sorteo"
-          class="inline-flex items-center justify-center gap-2 rounded-xl bg-gold-400 px-8 py-3.5 font-bold text-clay-900 shadow-glow-gold transition-transform hover:scale-[1.02]"
-        >
-          Participar gratis
-        </a>
-      </div>
     </article>
   </section>
 </PageShell>

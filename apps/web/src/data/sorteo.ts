@@ -2,9 +2,7 @@
 // Editar SOLO aquí — lo consumen las páginas y componentes del sorteo.
 // ⚠️ VALORES PLACEHOLDER: confirmar premio/fechas/elegibilidad con Pedro y ajustar.
 
-// ⚠️ FECHAS POR ANUNCIAR (Pedro aún no las define). Mientras tanto el formulario
-// queda ABIERTO (SORTEO_CIERRE_ISO en el futuro lejano). Cuando se definan,
-// ajustar estas 3 etiquetas + SORTEO_CIERRE_ISO + FECHAS_DEFINIDAS=true.
+// Nunca se anunciaron fechas. El registro quedó cerrado (ver SORTEO_CIERRE_ISO).
 export const SORTEO_FECHAS = {
   inicio: 'por anunciar',
   fin: 'por anunciar',
@@ -14,9 +12,9 @@ export const SORTEO_FECHAS = {
 /** False mientras las fechas no estén definidas (la UI muestra "por anunciar"). */
 export const SORTEO_FECHAS_DEFINIDAS = false;
 
-// Cierre del registro (fin del día, hora de Utah / MDT = UTC−06:00). Placeholder
-// lejano para mantener el registro abierto hasta definir la fecha real.
-export const SORTEO_CIERRE_ISO = '2026-12-31T23:59:59-07:00'; // ⚠️ PLACEHOLDER
+// CERRADO: el Mundial 2026 terminó en julio y el registro seguía abierto sin fecha.
+// Con esta fecha en el pasado, las API de registro y boletos responden "ya cerró".
+export const SORTEO_CIERRE_ISO = '2026-12-26T00:00:00-07:00';
 
 /** True si el sorteo ya cerró (registro/acciones no se aceptan). */
 export function sorteoCerrado(now: number = Date.now()): boolean {

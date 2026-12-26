@@ -59,6 +59,8 @@ const pathSinBarra = currentPath.length > 1 ? currentPath.replace(/\/+$/, '') : 
 const canonicalUrl = canonical ?? new URL(pathSinBarra, siteUrl).toString();
 // El panel de administración no debe salir en Google.
 const noIndexar = /^\/(en\/)?admin(\/|$)/.test(currentPath);
+// Sorteo del Mundial 2026: cerrado, no debe salir en Google.
+const esSorteo = /^\/sorteo(\/|$)/.test(currentPath);
 // Las landings de anuncios (/ads/...) son solo para el tráfico pagado: fuera de
 // Google, pero sus enlaces se siguen (follow) para no cortar el paso a la clínica.
 const esAnuncio = /^\/(en\/)?ads(\/|$)/.test(currentPath);
@@ -128,7 +130,7 @@ const allSchemas = [...globalSchemas, ...schemas];
 <meta name="description" content={descripcionSeo(description)} />
 {keywords && <meta name="keywords" content={keywords} />}
 <meta name="author" content={SITE.name} />
-<meta name="robots" content={noIndexar ? 'noindex, nofollow' : esAnuncio ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
+<meta name="robots" content={noIndexar ? 'noindex, nofollow' : esAnuncio || esSorteo ? 'noindex, follow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'} />
 <link rel="canonical" href={canonicalUrl} />
 
 <!-- Geo meta (local SEO) -->
