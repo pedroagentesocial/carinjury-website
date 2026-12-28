@@ -8,7 +8,7 @@ publishDate: 2026-10-01
 author: "Car Injury Clinic"
 category: "Lesiones comunes"
 keywords: "dolor de cadera después de accidente, lesión de tablero cadera, luxación de cadera accidente de auto, desgarro de labrum de cadera, dolor en la ingle después de un choque, lesiones accidente Utah"
-heroImage: "/assets/img/terapia.jpg"
+heroImage: "/assets/img/terapia.webp"
 heroAlt: "Terapeuta evaluando la movilidad de la cadera de un paciente después de un accidente"
 readingTime: 6
 ---

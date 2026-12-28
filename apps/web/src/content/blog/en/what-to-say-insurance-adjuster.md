@@ -9,7 +9,7 @@ publishDate: 2026-08-12
 author: "Car Injury Clinic"
 category: "Insurance & legal"
 keywords: "what to say to insurance adjuster, recorded statement car accident, should I give a recorded statement, early settlement offer car accident, adjuster called me, car accident claim Utah"
-heroImage: "/assets/img/bilingue.jpg"
+heroImage: "/assets/img/bilingue.webp"
 heroAlt: "Bilingual patient support during an insurance conversation after a car accident"
 readingTime: 7
 ---

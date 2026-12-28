@@ -10,7 +10,7 @@ updatedDate: 2026-12-23
 author: "Car Injury Clinic"
 category: "Seguros y legal"
 keywords: "plazo para demandar accidente Utah, statute of limitations Utah accidente, cuánto tiempo tengo para reclamar Utah, 78B-2-307, aviso de reclamo gobierno Utah, demanda accidente de auto Utah"
-heroImage: "/assets/img/utah.jpg"
+heroImage: "/assets/img/utah.webp"
 heroAlt: "Carretera de Utah — plazos para presentar un reclamo por accidente de auto"
 readingTime: 6
 ---

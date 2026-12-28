@@ -62,14 +62,14 @@ const SERVICE_IMAGES: Record<ServiceSlug, string> = {
   massage: '/assets/img/masaje.jpeg',
   ultrasound: '/assets/img/ultrasonido.jpeg',
   tens: '/assets/img/tens.jpeg',
-  xray: '/assets/img/xray.jpg',
-  mri: '/assets/img/mri.jpg',
+  xray: '/assets/img/xray.webp',
+  mri: '/assets/img/mri.webp',
   concussion: '/assets/img/concussion.jpeg',
   second_opinions: '/assets/img/second-opinion.jpeg',
   pain_management: '/assets/img/pain-management.jpeg',
   surgical_consultations: '/assets/img/surgery-consult.jpeg',
-  free_transport: '/assets/img/transporte.jpg',
-  bilingual: '/assets/img/bilingue.jpg',
+  free_transport: '/assets/img/transporte.webp',
+  bilingual: '/assets/img/bilingue.webp',
 };
 
 const GROUPS: GroupKey[] = ['treatment', 'diagnostics', 'specialized', 'support'];

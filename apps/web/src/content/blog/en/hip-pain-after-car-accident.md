@@ -8,7 +8,7 @@ publishDate: 2026-10-01
 author: "Car Injury Clinic"
 category: "Common injuries"
 keywords: "hip pain after car accident, dashboard injury hip, hip dislocation car accident, hip labral tear car accident, groin pain after crash, car accident injury Utah"
-heroImage: "/assets/img/terapia.jpg"
+heroImage: "/assets/img/terapia.webp"
 heroAlt: "Therapist evaluating a patient's hip mobility after a car accident"
 readingTime: 6
 ---

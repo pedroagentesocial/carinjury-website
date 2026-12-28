@@ -9,7 +9,7 @@ publishDate: 2026-11-25
 author: "Car Injury Clinic"
 category: "Insurance & legal"
 keywords: "is a car accident settlement taxable, personal injury settlement taxes, IRS car accident settlement, section 104(a)(2), are lost wages in a settlement taxable, punitive damages taxable, settlement interest taxable, car accident Utah"
-heroImage: "/assets/img/legal.jpg"
+heroImage: "/assets/img/legal.webp"
 heroAlt: "Person reviewing a settlement letter and tax forms after a car accident"
 readingTime: 6
 ---

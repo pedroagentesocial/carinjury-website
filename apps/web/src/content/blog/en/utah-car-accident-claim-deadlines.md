@@ -10,7 +10,7 @@ updatedDate: 2026-12-23
 author: "Car Injury Clinic"
 category: "Insurance & legal"
 keywords: "Utah statute of limitations car accident, how long to file claim Utah, Utah personal injury deadline, 78B-2-307, notice of claim government Utah, car accident lawsuit Utah"
-heroImage: "/assets/img/utah.jpg"
+heroImage: "/assets/img/utah.webp"
 heroAlt: "Utah highway — deadlines to file a car accident claim in Utah"
 readingTime: 6
 ---
