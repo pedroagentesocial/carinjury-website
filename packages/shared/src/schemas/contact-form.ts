@@ -41,8 +41,11 @@ export const ContactFormSchema = z.object({
   sms_consent: z.literal(true, { message: 'sms_consent_required' }),
   /** Términos de uso + política de privacidad — requerido */
   terms_consent: z.literal(true, { message: 'terms_consent_required' }),
-  /** Token de reCAPTCHA v2 — validado server-side contra Google */
-  captcha_token: z.string().min(10, 'captcha_required').max(4096),
+  /**
+   * Token de reCAPTCHA v2. Puede venir vacío: el servidor lo exige solo cuando el
+   * sitio tiene PUBLIC_RECAPTCHA_SITE_KEY (sin llave no hay casilla que marcar).
+   */
+  captcha_token: z.string().max(4096).optional().or(z.literal('')),
   language: z.enum(['es', 'en']).default('es'),
   // Honeypot anti-bot — debe venir vacío
   website: z.string().max(0).optional().or(z.literal('')),

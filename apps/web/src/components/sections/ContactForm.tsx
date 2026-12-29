@@ -34,7 +34,7 @@ const ERROR_MSGS: Record<Locale, Record<string, string>> = {
     internal_error: 'Error del servidor.',
     sms_consent_required: 'Debes aceptar el consentimiento SMS.',
     terms_consent_required: 'Debes aceptar los términos y la política de privacidad.',
-    captcha_required: 'Por favor completá el captcha.',
+    captcha_required: 'Por favor completa el captcha.',
     captcha_failed: 'Falló la verificación de captcha. Intentá de nuevo.',
     referral_name_required: 'Por favor indica el nombre o detalle de cómo nos encontraste.',
     rate_limited: 'Demasiados intentos. Esperá un minuto e intentá de nuevo.',
@@ -424,7 +424,7 @@ export default function ContactForm({ locale }: Props) {
 
           {/* === reCAPTCHA — solo cuando todo lo demás está listo === */}
           <AnimatePresence initial={false}>
-            {showCaptcha && (
+            {showCaptcha && RECAPTCHA_SITE_KEY && (
               <motion.div
                 key="captcha"
                 initial={{ opacity: 0, height: 0 }}
@@ -438,12 +438,15 @@ export default function ContactForm({ locale }: Props) {
                   {locale === 'en' ? 'Last step: confirm you are not a robot' : 'Último paso: confirma que no eres un robot'}
                 </p>
                 <div className="overflow-hidden rounded-lg bg-white/95 p-1">
-                  <Recaptcha
-                    siteKey={RECAPTCHA_SITE_KEY}
-                    onVerify={onCaptchaVerify}
-                    onExpire={onCaptchaExpire}
-                    theme="light"
-                  />
+                  {/* El reCAPTCHA mide 304px fijos: en celular se reduce para que quepa completo. */}
+                  <div className="origin-top-left max-[420px]:scale-[.8] max-[340px]:scale-[.7]">
+                    <Recaptcha
+                      siteKey={RECAPTCHA_SITE_KEY}
+                      onVerify={onCaptchaVerify}
+                      onExpire={onCaptchaExpire}
+                      theme="light"
+                    />
+                  </div>
                 </div>
               </motion.div>
             )}
@@ -474,8 +477,8 @@ export default function ContactForm({ locale }: Props) {
           {!canSubmit && status !== 'submitting' && (
             <p className="text-center text-[11px] text-white/55">
               {locale === 'en'
-                ? 'Fill the form, accept consents, and complete the captcha to send.'
-                : 'Completá el formulario, aceptá los consentimientos y el captcha para enviar.'}
+                ? `Fill the form${RECAPTCHA_SITE_KEY ? ', accept consents, and complete the captcha' : ' and accept both consents'} to send.`
+                : `Completa el formulario${RECAPTCHA_SITE_KEY ? ', acepta los consentimientos y el captcha' : ' y acepta los dos consentimientos'} para enviar.`}
             </p>
           )}
         </div>

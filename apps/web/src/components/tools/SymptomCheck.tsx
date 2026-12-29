@@ -579,7 +579,7 @@ export default function SymptomCheck({ locale }: Props) {
                   }
                 />
 
-                {showCaptcha && (
+                {showCaptcha && RECAPTCHA_SITE_KEY && (
                   <div className="overflow-hidden rounded-lg bg-white/95 p-1">
                     <Recaptcha siteKey={RECAPTCHA_SITE_KEY} onVerify={onCaptchaVerify} onExpire={onCaptchaExpire} theme="light" />
                   </div>
@@ -606,7 +606,7 @@ export default function SymptomCheck({ locale }: Props) {
                 </button>
                 {!canSubmit && status !== 'submitting' && (
                   <p className="text-center text-[11px] text-white/55">
-                    {en ? 'Fill your name and phone, accept the consents and complete the captcha.' : 'Completa nombre y teléfono, acepta los consentimientos y el captcha.'}
+                    {en ? `Fill your name and phone${RECAPTCHA_SITE_KEY ? ', accept the consents and complete the captcha' : ' and accept both consents'}.` : `Completa nombre y teléfono${RECAPTCHA_SITE_KEY ? ', acepta los consentimientos y el captcha' : ' y acepta los dos consentimientos'}.`}
                   </p>
                 )}
               </form>

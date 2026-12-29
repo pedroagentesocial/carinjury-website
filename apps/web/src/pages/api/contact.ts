@@ -27,7 +27,7 @@ export const POST: APIRoute = async ({ request }) => {
     return json({ ok: false, error: 'invalid_json' }, 400);
   }
 
-  /* Zod validation (incluye sms_consent, terms_consent, captcha_token requeridos) */
+  /* Zod validation (incluye sms_consent y terms_consent requeridos) */
   const parsed = ContactFormSchema.safeParse(body);
   if (!parsed.success) {
     const first = parsed.error.issues[0];
@@ -40,8 +40,9 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   /* reCAPTCHA — verificación server-side contra Google */
-  const captchaOk = await verifyCaptcha(parsed.data.captcha_token, ip);
-  if (!captchaOk) {
+  /* Sin llave pública la casilla no se muestra; exigirla dejaría el formulario sin poder enviarse. */
+  const captchaOn = Boolean(import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY);
+  if (captchaOn && !(await verifyCaptcha(parsed.data.captcha_token ?? '', ip))) {
     return json({ ok: false, error: 'captcha_failed' }, 400);
   }
 
