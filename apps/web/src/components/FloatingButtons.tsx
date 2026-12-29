@@ -79,7 +79,7 @@ export default function FloatingButtons({ locale }: Props) {
          desde abajo, y en >=sm aparece además el globo de saludo (hasta 170px).
          De ahí los dos valores: 144px despeja la burbuja, 176px el saludo.
          En movil se queda en 144 para no comerse la pantalla. */
-      className="fixed bottom-36 sm:bottom-44 right-5 z-40 flex flex-col gap-3"
+      className="fixed bottom-36 sm:bottom-44 right-5 z-40 flex flex-col gap-2 sm:gap-3"
     >
       {fabs.map((fab) => {
         const isWhatsApp = fab.brand === 'whatsapp';
@@ -96,7 +96,7 @@ export default function FloatingButtons({ locale }: Props) {
                   onClick: () => track('whatsapp_click', { action: 'floating' }),
                 }
               : {})}
-            className={`fab-jello h-14 w-14 ${FOCUS_RING}`}
+            className={`fab-jello h-11 w-11 sm:h-14 sm:w-14 ${FOCUS_RING}`}
           >
             <Icon name={fab.icon} size={isWhatsApp ? 26 : 22} />
             <span className="fab-tooltip">{t(fab.tooltipKey, locale)}</span>

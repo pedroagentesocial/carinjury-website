@@ -268,9 +268,10 @@ export default function HeroCarousel({ locale }: Props) {
       />
 
       <motion.div
-        className="absolute inset-x-0 z-10 mx-auto w-full max-w-3xl px-6 text-center text-white"
+        /* Celular: 65px a los lados libran los botones flotantes (44 + 20) y el
+           bottom deja el texto debajo del menú en pantallas bajas. */
+        className="absolute inset-x-0 bottom-[max(88px,min(38%,calc(100%-500px)))] z-10 mx-auto w-full max-w-3xl px-[65px] sm:px-6 text-center text-white md:bottom-[38%]"
         style={{
-          bottom: '38%',
           y: contentY,
           opacity: contentOpacity,
         }}
@@ -298,17 +299,17 @@ export default function HeroCarousel({ locale }: Props) {
                 {sublabel}
               </motion.span>
 
-              <h1 className="mx-auto max-w-3xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.7),0_1px_3px_rgba(0,0,0,0.9)] sm:text-5xl md:text-6xl">
+              <h1 className="mx-auto max-w-3xl font-heading text-[1.75rem] font-extrabold leading-[1.08] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.7),0_1px_3px_rgba(0,0,0,0.9)] sm:text-5xl md:text-6xl">
                 {slide.titleKey ? t(slide.titleKey, locale) : ''}
               </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.75)] sm:text-lg md:text-xl">
+              <p className="mx-auto mt-3 max-w-2xl text-[0.95rem] text-white sm:mt-4 [text-shadow:0_1px_10px_rgba(0,0,0,0.75)] sm:text-lg md:text-xl">
                 {slide.subtitleKey ? t(slide.subtitleKey, locale) : ''}
               </p>
 
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-7 sm:gap-3">
                 <a
                   href={resolveHref(slide.ctaHref)}
-                  className="btn-uiverse-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
+                  className="btn-uiverse-primary inline-flex items-center gap-2 rounded-full px-6 py-3 sm:px-7 sm:py-3.5 font-semibold"
                 >
                   <span>
                     {slide.ctaKey ? t(slide.ctaKey, locale) : t('hero.cta_primary', locale)}
@@ -339,16 +340,16 @@ export default function HeroCarousel({ locale }: Props) {
                 </span>
                 {sublabel}
               </span>
-              <h1 className="mx-auto max-w-3xl font-heading text-4xl font-extrabold leading-[1.08] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.7),0_1px_3px_rgba(0,0,0,0.9)] sm:text-5xl md:text-6xl">
+              <h1 className="mx-auto max-w-3xl font-heading text-[1.75rem] font-extrabold leading-[1.08] tracking-tight [text-shadow:0_2px_18px_rgba(0,0,0,0.7),0_1px_3px_rgba(0,0,0,0.9)] sm:text-5xl md:text-6xl">
                 {t('hero.title', locale)}
               </h1>
-              <p className="mx-auto mt-4 max-w-2xl text-base text-white [text-shadow:0_1px_10px_rgba(0,0,0,0.75)] sm:text-lg md:text-xl">
+              <p className="mx-auto mt-3 max-w-2xl text-[0.95rem] text-white sm:mt-4 [text-shadow:0_1px_10px_rgba(0,0,0,0.75)] sm:text-lg md:text-xl">
                 {t('hero.subtitle', locale)}
               </p>
-              <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center justify-center gap-2 sm:mt-7 sm:gap-3">
                 <a
                   href={scheduleHref}
-                  className="btn-uiverse-primary inline-flex items-center gap-2 rounded-full px-7 py-3.5 font-semibold"
+                  className="btn-uiverse-primary inline-flex items-center gap-2 rounded-full px-6 py-3 sm:px-7 sm:py-3.5 font-semibold"
                 >
                   <span>{t('hero.cta_primary', locale)}</span>
                   <Icon name="arrow-right" size={18} />
