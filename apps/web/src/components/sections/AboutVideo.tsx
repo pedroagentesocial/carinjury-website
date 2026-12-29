@@ -71,7 +71,7 @@ export default function AboutVideo({ locale }: Props) {
       {/* VIDEO BG */}
       <video
         ref={videoRef}
-        data-src="/video/clinic.mp4"
+        data-src="/video/clinic-web.mp4"
         muted
         loop
         playsInline

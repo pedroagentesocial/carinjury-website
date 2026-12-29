@@ -8,6 +8,8 @@ import { Icon } from '@components/ui/Icon';
 
 interface Slide {
   src: string;
+  /** Recorte vertical y ligero para celular (solo videos). */
+  srcMovil?: string;
   /** 'image' renderiza un <img> centrado con fondo blur en vez de <video>. */
   kind?: 'video' | 'image';
   poster?: string;
@@ -21,7 +23,8 @@ interface Slide {
 
 const SLIDES: Slide[] = [
   {
-    src: '/video/new-hero.mp4',
+    src: '/video/new-hero-web.mp4',
+    srcMovil: '/video/new-hero-movil.mp4',
     poster: '/images/new-hero-poster.webp',
     durationMs: 12000,
     showContent: false,
@@ -34,7 +37,8 @@ const SLIDES: Slide[] = [
     showContent: false,
   },
   {
-    src: '/video/hero.mp4',
+    src: '/video/hero-web.mp4',
+    srcMovil: '/video/hero-movil.mp4',
     titleKey: 'hero.slides.slide3.title',
     subtitleKey: 'hero.slides.slide3.subtitle',
     ctaKey: 'hero.slides.slide3.cta',
@@ -43,7 +47,8 @@ const SLIDES: Slide[] = [
     showContent: true,
   },
   {
-    src: '/video/accident.mp4',
+    src: '/video/accident-web.mp4',
+    srcMovil: '/video/accident-movil.mp4',
     titleKey: 'hero.slides.slide1.title',
     subtitleKey: 'hero.slides.slide1.subtitle',
     ctaKey: 'hero.slides.slide1.cta',
@@ -52,7 +57,8 @@ const SLIDES: Slide[] = [
     showContent: true,
   },
   {
-    src: '/video/chiro.mp4',
+    src: '/video/chiro-web.mp4',
+    srcMovil: '/video/chiro-movil.mp4',
     titleKey: 'hero.slides.slide2.title',
     subtitleKey: 'hero.slides.slide2.subtitle',
     ctaKey: 'hero.slides.slide2.cta',
@@ -199,10 +205,9 @@ export default function HeroCarousel({ locale }: Props) {
               ref={(el) => {
                 videoRefs.current[i] = el;
               }}
-              src={s.src}
               poster={s.poster}
-              /* Ningún video se descarga con la página. El primero pesa 7.7 MB
-                 y con preload="auto" + autoPlay empezaba a bajarse junto con el
+              /* Ningún video se descarga con la página. Antes, con
+                 preload="auto" + autoPlay, el primero empezaba a bajarse junto con el
                  HTML, quitándole ancho de banda al CSS y a las fuentes (en
                  celular retrasaba el primer pintado ~3 s en Lighthouse).
                  Mientras tanto se ve el póster; el efecto de abajo llama a
@@ -220,7 +225,18 @@ export default function HeroCarousel({ locale }: Props) {
                 if (i === index) (e.target as HTMLVideoElement).play().catch(() => {});
               }}
               aria-hidden={i !== index}
-            />
+            >
+              {/* Los videos duran lo que se muestra cada slide: si se alarga
+                  durationMs, hay que volver a exportarlos desde el original. */}
+              {s.srcMovil && (
+                <source
+                  src={s.srcMovil}
+                  type="video/mp4"
+                  media="(max-width: 767px) and (orientation: portrait)"
+                />
+              )}
+              <source src={s.src} type="video/mp4" />
+            </video>
           ),
         )}
       </motion.div>
