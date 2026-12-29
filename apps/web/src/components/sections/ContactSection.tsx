@@ -140,14 +140,14 @@ export default function ContactSection({ locale, bgClass = 'bg-deep' }: Props) {
                 <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-secondary">
                   {locale === 'en' ? 'Or call directly' : 'O llámanos directo'}
                 </p>
-                <p className="font-heading text-lg font-extrabold text-white">
+                <p className="whitespace-nowrap font-heading text-lg font-extrabold text-white">
                   {SITE.phone.displayLong}
                 </p>
               </div>
               <Icon
                 name="arrow-right"
                 size={18}
-                className="text-secondary transition-transform group-hover:translate-x-1"
+                className="text-secondary transition-transform group-hover:translate-x-1 max-[400px]:hidden"
               />
             </a>
           </div>
@@ -158,7 +158,7 @@ export default function ContactSection({ locale, bgClass = 'bg-deep' }: Props) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
-            className="mt-2 flex items-center gap-3"
+            className="mt-2 flex flex-wrap items-center gap-3"
           >
             <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/55">
               {locale === 'en' ? 'Follow us' : 'Síguenos'}
