@@ -3,6 +3,7 @@ import { ContactFormSchema } from '@carinjury/shared';
 import { forwardLead } from '@/lib/server/lead';
 import { verifyCaptcha } from '@/lib/server/captcha';
 import { rateLimit, getClientIp } from '@/lib/server/rate-limit';
+import { esRobot, esNombreDeRelleno } from '@/lib/antispam';
 
 export const prerender = false;
 
@@ -36,6 +37,18 @@ export const POST: APIRoute = async ({ request }) => {
 
   /* Honeypot — pretendemos OK y descartamos silenciosamente */
   if (parsed.data.website && parsed.data.website.length > 0) {
+    return json({ ok: true, id: 'noop' });
+  }
+
+  /* Anti-robots (ver src/lib/antispam.ts): nombre de relleno o BotID.
+     Igual que el honeypot: pretendemos OK y no se manda nada a GHL. */
+  const motivo = esNombreDeRelleno(parsed.data.name)
+    ? 'nombre de relleno'
+    : (await esRobot(request))
+      ? 'BotID'
+      : null;
+  if (motivo) {
+    console.warn(`[contact] Descartado (${motivo}) desde ${ip}`);
     return json({ ok: true, id: 'noop' });
   }
 

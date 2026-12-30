@@ -1,6 +1,7 @@
 import type { APIRoute } from 'astro';
 import { PatientReferralSchema } from '@carinjury/shared';
 import { forwardReferral } from '@/lib/server/referral';
+import { esRobot, esNombreDeRelleno } from '@/lib/antispam';
 
 export const prerender = false;
 
@@ -22,6 +23,19 @@ export const POST: APIRoute = async ({ request }) => {
   }
 
   if (parsed.data.website && parsed.data.website.length > 0) {
+    return json({ ok: true, id: 'noop' });
+  }
+
+  /* Anti-robots (ver src/lib/antispam.ts): nombre de relleno o BotID.
+     Igual que el honeypot: pretendemos OK y no se manda nada. */
+  const nombre = `${parsed.data.first_name} ${parsed.data.last_name}`;
+  const motivo = esNombreDeRelleno(nombre)
+    ? 'nombre de relleno'
+    : (await esRobot(request))
+      ? 'BotID'
+      : null;
+  if (motivo) {
+    console.warn(`[referral] Descartado (${motivo})`);
     return json({ ok: true, id: 'noop' });
   }
 

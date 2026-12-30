@@ -5,6 +5,7 @@ import { forwardLead } from '@/lib/server/lead';
 import { sendHolidayLead } from '@/lib/holiday-webhook';
 import { verifyCaptcha } from '@/lib/server/captcha';
 import { rateLimit, getClientIp } from '@/lib/server/rate-limit';
+import { esRobot, esNombreDeRelleno } from '@/lib/antispam';
 
 export const prerender = false;
 
@@ -32,6 +33,12 @@ export const POST: APIRoute = async ({ request }) => {
   const d = parsed.data;
   // Honeypot: fingimos OK y no se envía nada.
   if (d.company) return json({ ok: true });
+  // Anti-robots (ver src/lib/antispam.ts): nombre de relleno o BotID. Igual que el honeypot.
+  const motivo = esNombreDeRelleno(d.name) ? 'nombre de relleno' : (await esRobot(request)) ? 'BotID' : null;
+  if (motivo) {
+    console.warn(`[holidays] Descartado (${motivo}) desde ${ip}`);
+    return json({ ok: true });
+  }
   // Sin llave pública el captcha no se puede mostrar (queda desactivado, ver .env.example):
   // quedan el honeypot y el límite por IP. Con la llave puesta vuelve a exigirse solo.
   if (import.meta.env.PUBLIC_RECAPTCHA_SITE_KEY && !(await verifyCaptcha(d.captcha, ip))) return json({ ok: false, error: 'captcha_failed' }, 400);

@@ -51,5 +51,11 @@ const html = (lang === 'es' ? es : en).replaceAll('__CAPTCHA_KEY__', key);
   <body>
     <Fragment set:html={html} />
     <script is:inline set:html={js} />
+    {/* Reto invisible anti-robots (Vercel BotID) para el registro de /api/holidays.
+        El servidor lo comprueba: ver src/lib/antispam.ts. */}
+    <script>
+      import { initBotId } from 'botid/client/core';
+      initBotId({ protect: [{ path: '/api/holidays', method: 'POST' }] });
+    </script>
   </body>
 </html>
