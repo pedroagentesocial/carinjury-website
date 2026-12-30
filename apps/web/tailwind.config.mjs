@@ -7,6 +7,7 @@ export default {
         // Paleta canónica vía variables CSS (definidas en src/styles/global.css)
         primary: 'var(--c-purple)',
         secondary: 'var(--c-rose)',
+        'secondary-ink': 'var(--c-rose-ink)',
         accent: 'var(--c-violet)',
         lilac: 'var(--c-lilac)',
         deep: 'var(--c-deep)',

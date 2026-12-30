@@ -63,7 +63,7 @@ export default function LocationContent({ locale }: Props) {
                 initial={{ opacity: 0, y: 8 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-secondary"
+                className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-secondary-ink"
               >
                 <span className="h-px w-8 bg-secondary" />
                 {en ? 'Find us' : 'Encuéntranos'}
@@ -176,7 +176,7 @@ export default function LocationContent({ locale }: Props) {
               initial={{ opacity: 0, y: 8 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-secondary"
+              className="inline-flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.18em] text-secondary-ink"
             >
               <span className="h-px w-8 bg-secondary" />
               {en ? 'Areas we serve' : 'Áreas que servimos'}

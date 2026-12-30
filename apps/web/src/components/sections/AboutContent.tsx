@@ -261,7 +261,7 @@ export default function AboutContent({ locale, doctorPhotos }: Props) {
                     <h3 className="font-heading text-xl font-extrabold leading-tight text-ink md:text-2xl">
                       {doc.name}
                     </h3>
-                    <p className="mt-1 text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-secondary">
+                    <p className="mt-1 text-[0.82rem] font-semibold uppercase tracking-[0.14em] text-secondary-ink">
                       {doc.title}
                     </p>
 

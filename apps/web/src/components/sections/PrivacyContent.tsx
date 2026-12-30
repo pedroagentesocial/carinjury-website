@@ -70,7 +70,7 @@ export default function PrivacyContent({ locale }: Props) {
         {/* TOC sidebar */}
         <aside className="lg:sticky lg:top-28 lg:self-start">
           <div className="rounded-2xl border border-line bg-surface-2 p-5">
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-secondary-ink">
               {locale === 'en' ? 'On this page' : 'En esta página'}
             </p>
             <nav className="mt-4 flex flex-col gap-2">

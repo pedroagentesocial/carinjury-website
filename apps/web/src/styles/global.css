@@ -82,6 +82,7 @@
   --c-purple-800: #59216f;
   --c-purple-900: #4a1c5a;
   --c-rose:    #BA93C2;   /* Rosa brand */
+  --c-rose-ink: #8F4F9B;  /* Rosa brand para TEXTO sobre fondo claro (5:1; --c-rose da 2.6:1) */
   --c-deep:    #611E6C;   /* Footer / fondos profundos */
 
   /* Escala de morado para los botones flotantes. Calculada en OKLCH sobre el
@@ -119,7 +120,7 @@
   --text-primary:   #1A1D2A;
   --text-secondary: #4a5568;
   --ink:            #1A1D2A;
-  --muted:          #6B6F85;
+  --muted:          #696D83;   /* 4.6:1 sobre --surface-2 */
   --text:           var(--text-primary);
 
   /* Superficies */
