@@ -77,7 +77,7 @@ In older adults, a "minor" crash can cause fractures or bleeding that show up la
   <h4>Sources</h4>
   <ol>
     <li><a href="https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html" target="_blank" rel="noopener nofollow">CDC — Signs and symptoms of concussion and TBI</a> (including older adults and blood thinners).</li>
-    <li><a href="https://www.nia.nih.gov/health/safety/older-drivers" target="_blank" rel="noopener nofollow">National Institute on Aging — Older drivers</a>.</li>
+    <li><a href="https://www.nia.nih.gov/health/safety/safe-driving-older-adults" target="_blank" rel="noopener nofollow">National Institute on Aging — Older drivers</a>.</li>
   </ol>
 </div>
 

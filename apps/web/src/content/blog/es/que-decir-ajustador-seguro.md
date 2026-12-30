@@ -133,7 +133,6 @@ Sé amable, breve y factual. Confirma identidad y logística, rechaza la grabaci
   <ol>
     <li><a href="https://butlerfirm.com/blog/recorded-statement-after-a-car-accident-no/" target="_blank" rel="noopener nofollow">Declaración grabada tras un accidente — por qué no es obligatoria</a>.</li>
     <li><a href="https://www.m-n-law.com/blog/should-i-give-a-recorded-statement-to-the-insurance-adjuster/" target="_blank" rel="noopener nofollow">¿Debo dar una declaración grabada al ajustador?</a></li>
-    <li><a href="https://www.elkandelk.com/talking-to-insurance-adjusters-should-i-give-a-statement-or-accept-an-offer/" target="_blank" rel="noopener nofollow">Hablar con ajustadores: declaraciones y ofertas rápidas</a>.</li>
     <li><a href="https://www.kregerbrodish.com/blog/what-not-to-say-in-a-recorded-statement-to-insurance-adjusters/" target="_blank" rel="noopener nofollow">Qué no decir en una declaración grabada a los ajustadores</a>.</li>
   </ol>
 </div>

@@ -94,7 +94,7 @@ Sentirte decaído después de un accidente de auto es común, sobre todo cuando 
 <div class="pa-sources">
   <h4>Fuentes</h4>
   <ol>
-    <li><a href="https://www.nimh.nih.gov/health/topics/espanol/depresion" target="_blank" rel="noopener nofollow">NIMH — Depresión</a> (síntomas casi todo el día, casi todos los días, durante por lo menos 2 semanas; lista de síntomas; psicoterapia y medicamentos; los antidepresivos suelen tardar de 4 a 8 semanas en hacer efecto).</li>
+    <li><a href="https://www.nimh.nih.gov/health/publications/espanol/depresion-sp" target="_blank" rel="noopener nofollow">NIMH — Depresión</a> (síntomas casi todo el día, casi todos los días, durante por lo menos 2 semanas; lista de síntomas; psicoterapia y medicamentos; los antidepresivos suelen tardar de 4 a 8 semanas en hacer efecto).</li>
     <li><a href="https://www.nimh.nih.gov/health/publications/chronic-illness-mental-health" target="_blank" rel="noopener nofollow">NIMH — Understanding the Link Between Chronic Disease and Depression</a> (en inglés; más riesgo de depresión con condiciones crónicas como el dolor crónico; síntomas más fuertes cuando se presentan juntas).</li>
     <li><a href="https://www.cdc.gov/heads-up/signs-symptoms/index.html" target="_blank" rel="noopener nofollow">CDC — Signs and symptoms of concussion</a> (en inglés; cambios de ánimo como irritabilidad, tristeza y sentirse más sensible).</li>
     <li><a href="https://988lifeline.org/es/" target="_blank" rel="noopener nofollow">988 Línea de Prevención del Suicidio y Crisis</a> (apoyo gratuito y confidencial 24/7 por llamada, texto o chat, con servicios en español).</li>

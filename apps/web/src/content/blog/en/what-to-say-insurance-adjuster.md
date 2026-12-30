@@ -133,7 +133,6 @@ Be polite, be brief, and be factual. Confirm identity and logistics, decline the
   <ol>
     <li><a href="https://butlerfirm.com/blog/recorded-statement-after-a-car-accident-no/" target="_blank" rel="noopener nofollow">Recorded statement after a car accident — why it is not required</a>.</li>
     <li><a href="https://www.m-n-law.com/blog/should-i-give-a-recorded-statement-to-the-insurance-adjuster/" target="_blank" rel="noopener nofollow">Should I give a recorded statement to the insurance adjuster?</a></li>
-    <li><a href="https://www.elkandelk.com/talking-to-insurance-adjusters-should-i-give-a-statement-or-accept-an-offer/" target="_blank" rel="noopener nofollow">Talking to insurance adjusters: statements and quick offers</a>.</li>
     <li><a href="https://www.kregerbrodish.com/blog/what-not-to-say-in-a-recorded-statement-to-insurance-adjusters/" target="_blank" rel="noopener nofollow">What not to say in a recorded statement to insurance adjusters</a>.</li>
   </ol>
 </div>

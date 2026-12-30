@@ -77,7 +77,7 @@ En los adultos mayores, un choque "leve" puede causar fracturas o sangrados que 
   <h4>Fuentes</h4>
   <ol>
     <li><a href="https://www.cdc.gov/traumatic-brain-injury/signs-symptoms/index.html" target="_blank" rel="noopener nofollow">CDC — Señales y síntomas de la conmoción cerebral y las lesiones cerebrales traumáticas</a> (incluye adultos mayores y anticoagulantes; en inglés).</li>
-    <li><a href="https://www.nia.nih.gov/health/safety/older-drivers" target="_blank" rel="noopener nofollow">Instituto Nacional sobre el Envejecimiento — Conductores mayores</a> (en inglés).</li>
+    <li><a href="https://www.nia.nih.gov/health/safety/safe-driving-older-adults" target="_blank" rel="noopener nofollow">Instituto Nacional sobre el Envejecimiento — Conductores mayores</a> (en inglés).</li>
   </ol>
 </div>
 
