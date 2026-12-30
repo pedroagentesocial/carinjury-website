@@ -474,7 +474,7 @@ export default function CaseEvaluation({ locale }: Props) {
               <Icon name="phone" size={16} />
               {SITE.phone.display}
             </a>
-            <a href={whatsappHref} target="_blank" rel="noopener" onClick={() => track('whatsapp_click', { action: 'case_eval' })} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-[#0b3d24] transition hover:brightness-105">
+            <a href={whatsappHref} target="_blank" rel="noopener nofollow" onClick={() => track('whatsapp_click', { action: 'case_eval' })} className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-[#0b3d24] transition hover:brightness-105">
               <Icon name="whatsapp" size={18} />
               WhatsApp
             </a>

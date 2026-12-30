@@ -6,6 +6,8 @@ Allow: /
 
 # Excluir endpoints API y páginas no indexables
 Disallow: /api/
+# Excepción: Google necesita entrar para leer que este enlace no se indexa (X-Robots-Tag)
+Allow: /api/whatsapp
 Disallow: /thank-you
 Disallow: /en/thank-you
 Disallow: /*.json$
@@ -18,6 +20,8 @@ Allow: /assets/
 Allow: /images/
 Allow: /video/
 Disallow: /api/
+# Excepción: Google necesita entrar para leer que este enlace no se indexa (X-Robots-Tag)
+Allow: /api/whatsapp
 Disallow: /thank-you
 Disallow: /en/thank-you
 

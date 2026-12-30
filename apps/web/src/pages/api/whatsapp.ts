@@ -59,6 +59,8 @@ export const GET: APIRoute = ({ url }) => {
       Location: target,
       /* No cachear: el destino depende de env + params y no debe quedar en CDN. */
       'Cache-Control': 'no-store',
+      /* Es un enlace de contacto, no una página: Google llegó a indexarlo. */
+      'X-Robots-Tag': 'noindex, nofollow',
     },
   });
 };

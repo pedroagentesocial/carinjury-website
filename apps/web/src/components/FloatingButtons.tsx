@@ -92,7 +92,7 @@ export default function FloatingButtons({ locale }: Props) {
             {...(isWhatsApp
               ? {
                   target: '_blank',
-                  rel: 'noopener',
+                  rel: 'noopener nofollow',
                   onClick: () => track('whatsapp_click', { action: 'floating' }),
                 }
               : {})}
